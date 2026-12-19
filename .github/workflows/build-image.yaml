@@ -19,8 +19,11 @@ jobs:
       contents: read
       packages: write
     steps:
+      # Release tags live upstream; the fork doesn't mirror them (and pushing
+      # v* tags here would also trigger upstream's podman tag-trow.yaml).
       - uses: actions/checkout@v4
         with:
+          repository: Trow-Registry/trow
           ref: ${{ inputs.ref }}
 
       - name: Compute image name and version
